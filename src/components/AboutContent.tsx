@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { InfoBlock, InfoPage } from "@/components/InfoPage";
+import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 
 export function AboutContent() {
@@ -18,6 +19,7 @@ export function AboutContent() {
           <li>{t("bento_card1_check3")}</li>
           <li>{t("bento_stat_adventure")}</li>
         </ul>
+        <ServiceLinks className="pt-3" />
       </InfoBlock>
       <InfoBlock title={t("nav_contact")}>
         <p>{t("about_map_placeholder")}</p>

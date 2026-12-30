@@ -8,9 +8,9 @@ import { businessJsonLd } from "@/lib/agent/structured-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: "SYABAB Bali Tour & Travel | تأجير سيارات وجولات سياحية في بالي",
+  title: "جولات بالي وتأجير سيارات مع سائق خاص | SYABAB Bali",
   description:
-    "خدمات تأجير سيارات خاصة بسائق ووقود شامل، وجولات المغامرات المائية والتجديف والدراجات في بالي بأسعار واضحة بالريال السعودي.",
+    "جولات خاصة في بالي، استقبال من المطار، وسيارات مع سائق للعائلات والمجموعات. أسعار واضحة بالريال السعودي وتواصل مباشر عبر واتساب.",
   keywords: [
     "تأجير سيارات بالي",
     "سواق في بالي",

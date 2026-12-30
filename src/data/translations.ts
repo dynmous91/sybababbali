@@ -14,6 +14,10 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_cta_wa: "واتساب",
 
     // Hero Section (Option 1)
+    hero_topic: "تأجير سيارات مع سائق خاص وجولات في بالي",
+    faq_title: "أسئلة شائعة",
+    related_services: "خدمات ذات صلة",
+    breadcrumb_label: "مسار التنقل",
     hero_headline_1: "رحلتك في بالي،",
     hero_headline_accent: "على طريقتك.",
     hero_headline_2: "تنقل خاص ومغامرات استثنائية.",
@@ -145,7 +149,6 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     section_popular_tours_2: "طلباً في بالي",
     carousel_view_more: "عرض كامل الأسطول",
     carousel_from_sar: "تبدأ من",
-    carousel_explore_btn: "استكشف",
 
     // Tour Routes by Region
     tours_title_1: "مسارات جولات بالي",
@@ -222,6 +225,10 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_cta_wa: "WhatsApp",
 
     // Hero Section (Option 1)
+    hero_topic: "Car Rental with Private Driver and Tours in Bali",
+    faq_title: "Frequently Asked Questions",
+    related_services: "Related Services",
+    breadcrumb_label: "Breadcrumb",
     hero_headline_1: "Your Bali Journey,",
     hero_headline_accent: "Your Way.",
     hero_headline_2: "Private Rides and Island Adventures.",
@@ -353,7 +360,6 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     section_popular_tours_2: "& Activities",
     carousel_view_more: "View Full Fleet",
     carousel_from_sar: "From",
-    carousel_explore_btn: "Explore",
 
     // Tour Routes by Region
     tours_title_1: "Bali Tour Routes",
@@ -430,6 +436,10 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_cta_wa: "WhatsApp",
 
     // Hero Section
+    hero_topic: "Sewa Mobil dengan Supir dan Tour di Bali",
+    faq_title: "Pertanyaan Umum",
+    related_services: "Layanan Terkait",
+    breadcrumb_label: "Navigasi halaman",
     hero_headline_1: "Perjalanan Bali,",
     hero_headline_accent: "Sesuai Gaya Anda.",
     hero_headline_2: "Mobil Privat & Petualangan Pulau.",
@@ -561,7 +571,6 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     section_popular_tours_2: "& Aktivitas Bali",
     carousel_view_more: "Lihat Semua Mobil",
     carousel_from_sar: "Mulai",
-    carousel_explore_btn: "Lihat",
 
     // Tour Routes by Region
     tours_title_1: "Rute Tour Bali",

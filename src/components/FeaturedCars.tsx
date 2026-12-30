@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { CARS_DATA, CarItem } from "@/data/cars";
 import { createWhatsAppUrl, Locale } from "@/config/site";
@@ -91,7 +92,7 @@ function CarCard({
       >
         <Image
           src={car.image}
-          alt={`${displayName} private rental car in Bali`}
+          alt={displayName}
           fill
           sizes={
             featuredWide
@@ -445,6 +446,10 @@ export function FeaturedCars() {
             );
           })}
         </div>
+        <ServiceLinks
+          slugs={["car-rental-with-driver", "airport-transfer"]}
+          className="justify-center mt-10"
+        />
       </div>
 
       {/* Vehicle Detail & Gallery Pop-Up Modal */}

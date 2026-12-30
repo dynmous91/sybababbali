@@ -5,12 +5,25 @@ const AGENT_LINKS = [
   '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
 ];
 
+// Same pages as the matcher in src/proxy.ts
+const PAGES = [
+  "/",
+  "/car-rental-with-driver",
+  "/airport-transfer",
+  "/bali-tours",
+  "/atv-rafting",
+  "/water-sports",
+  "/about",
+  "/contact",
+  "/terms",
+];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {
     // Each page also has a Markdown version at the same URL (see src/proxy.ts)
-    return ["/", "/about", "/contact", "/terms"].map((source) => ({
+    return PAGES.map((source) => ({
       source,
       headers: [
         {

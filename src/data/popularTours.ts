@@ -1,3 +1,5 @@
+import type { ServiceSlug } from "@/data/servicePages";
+
 export interface PopularTourItem {
   id: string;
   titleEn: string;
@@ -18,7 +20,8 @@ export interface PopularTourItem {
   capacityAr: string;
   capacityId: string;
   image: string;
-  anchorHref: string;
+  service: ServiceSlug;
+  href: string;
 }
 
 export const POPULAR_TOURS: PopularTourItem[] = [
@@ -39,7 +42,8 @@ export const POPULAR_TOURS: PopularTourItem[] = [
     capacityAr: "7 موديلات · 5–15 راكباً",
     capacityId: "7 Model · 5–15 Penumpang",
     image: "/images/cars/new-alphard/front.jpg",
-    anchorHref: "#cars",
+    service: "car-rental-with-driver",
+    href: "/car-rental-with-driver",
   },
   {
     id: "showcase-rafting",
@@ -58,7 +62,8 @@ export const POPULAR_TOURS: PopularTourItem[] = [
     capacityAr: "شامل الوجبة والمعدات",
     capacityId: "Termasuk Makan & Peralatan",
     image: "/images/activities/rafting.webp",
-    anchorHref: "#rafting",
+    service: "atv-rafting",
+    href: "/atv-rafting#rafting",
   },
   {
     id: "showcase-atv",
@@ -77,7 +82,8 @@ export const POPULAR_TOURS: PopularTourItem[] = [
     capacityAr: "فردي / ثنائي",
     capacityId: "Single / Tandem",
     image: "/images/activities/atv.webp",
-    anchorHref: "#atv",
+    service: "atv-rafting",
+    href: "/atv-rafting#atv",
   },
   {
     id: "showcase-watersport",
@@ -96,7 +102,8 @@ export const POPULAR_TOURS: PopularTourItem[] = [
     capacityAr: "جيت سكي · باراسيلنج",
     capacityId: "Jet Ski · Parasailing",
     image: "/images/activities/watersport-jetski.webp",
-    anchorHref: "#watersport",
+    service: "water-sports",
+    href: "/water-sports",
   },
   {
     id: "showcase-routes",
@@ -116,6 +123,7 @@ export const POPULAR_TOURS: PopularTourItem[] = [
     capacityAr: "بيدوغول · أوبود · كينتاماني",
     capacityId: "Bedugul · Ubud · Kintamani",
     image: "/images/places/kintamani.jpg",
-    anchorHref: "#tours",
+    service: "bali-tours",
+    href: "/bali-tours",
   },
 ];

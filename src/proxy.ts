@@ -25,5 +25,15 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/about", "/contact", "/terms"],
+  matcher: [
+    "/",
+    "/car-rental-with-driver",
+    "/airport-transfer",
+    "/bali-tours",
+    "/atv-rafting",
+    "/water-sports",
+    "/about",
+    "/contact",
+    "/terms",
+  ],
 };

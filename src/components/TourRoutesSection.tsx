@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { TOUR_ROUTES_DATA, TourRouteArea } from "@/data/tourRoutes";
 import { createTourWhatsAppUrl } from "@/config/site";
@@ -233,6 +234,7 @@ export function TourRoutesSection() {
             </div>
           </div>
         </div>
+        <ServiceLinks slugs={["bali-tours"]} className="justify-center mt-10" />
       </div>
     </section>
   );

@@ -18,7 +18,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/hero.png"
-          alt="Scenic Bali coastal road and tropical landscape"
+          alt=""
           fill
           priority
           sizes="100vw"
@@ -32,6 +32,9 @@ export function Hero() {
         {/* Centered 2-line headline matching reference typography */}
         <div className="max-w-3xl mb-6">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-white leading-[1.15]">
+            <span className="block text-base sm:text-lg font-semibold tracking-normal text-white/90 mb-4">
+              {t("hero_topic")}
+            </span>{" "}
             {t("hero_headline_1")}{" "}
             <span
               className={

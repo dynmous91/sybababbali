@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
+import { SERVICE_PAGES, SERVICE_SLUGS } from "@/data/servicePages";
 import { SITE_CONFIG, createGeneralWhatsAppUrl } from "@/config/site";
 
 // Sections that also have a page of their own
@@ -19,7 +20,7 @@ export function Footer() {
   return (
     <footer className="bg-[#15262E] text-white pt-16 pb-24 border-t border-[#C9963D]/20">
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pb-12 border-b border-[#C9963D]/15">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-14 pb-12 border-b border-[#C9963D]/15">
           {/* Brand Info */}
           <div>
             <div className="bg-white/95 px-3 py-1.5 rounded-full inline-block mb-5 shadow-xs">
@@ -66,6 +67,25 @@ export function Footer() {
                   {t("nav_terms")}
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          {/* Service Pages */}
+          <div>
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
+              {t("footer_services")}
+            </h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              {SERVICE_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`/${slug}`}
+                    className="hover:text-[#C9963D] transition-colors"
+                  >
+                    {SERVICE_PAGES[slug].copy[locale].title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

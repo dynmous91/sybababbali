@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
+import { SERVICE_PAGES } from "@/data/servicePages";
 import { POPULAR_TOURS, PopularTourItem } from "@/data/popularTours";
 
 export function PopularToursCarousel() {
@@ -182,12 +184,12 @@ export function PopularToursCarousel() {
                     </span>
                   </div>
 
-                  <a
-                    href={item.anchorHref}
+                  <Link
+                    href={item.href}
                     className="w-full inline-flex items-center justify-center bg-white hover:bg-slate-100 text-[#15262E] font-semibold text-xs py-2.5 rounded-full shadow-xs transition-colors"
                   >
-                    {t("carousel_explore_btn")}
-                  </a>
+                    {SERVICE_PAGES[item.service].copy[locale].linkLabel}
+                  </Link>
                 </div>
               </div>
             );

@@ -1,6 +1,7 @@
 import { SITE_CONFIG, createGeneralWhatsAppUrl, formatIdr } from "@/config/site";
 import { ACTIVITIES_DATA, WATERSPORT_PACKAGES } from "@/data/activities";
 import { CARS_DATA } from "@/data/cars";
+import { SERVICE_PAGES, SERVICE_SLUGS, type ServiceSlug } from "@/data/servicePages";
 import { TERMS, TERMS_UPDATED } from "@/data/terms";
 import { TOUR_ROUTES_DATA } from "@/data/tourRoutes";
 import { TRANSLATIONS } from "@/data/translations";
@@ -18,43 +19,63 @@ const contact = bullets([
   `${SITE_CONFIG.officeAddress} ([${t.about_map_cta}](${SITE_CONFIG.googleMapsUrl}))`,
 ]);
 
+const carSection = () => [
+  `## ${t.label_fleet}`,
+  bullets([t.cars_included_note, t.cars_duration_note, t.cars_overtime_note]),
+  ...CARS_DATA.map(
+    (car) =>
+      `### ${car.nameAr} (${car.name})\n\n${car.descriptionAr}\n\n- ${car.capacity} ${t.cars_passengers}\n- ${price(car.priceSar, car.priceIdr)} ${t.cars_per_day}`
+  ),
+];
+
+const activitySection = () => [
+  `## ${t.label_activities}`,
+  ...ACTIVITIES_DATA.map(
+    (activity) =>
+      `### ${t[activity.titleKey]}\n\n${activity.includesKeys.map((key) => t[key]).join("، ")}\n\n${bullets(
+        activity.pricing.map(
+          (tier) =>
+            `${t[tier.labelKey]}: ${price(tier.priceSar, tier.priceIdr)} ${t.activities_per_person}`
+        )
+      )}`
+  ),
+];
+
+const watersportSection = () => [
+  `## ${t.watersport_title}`,
+  t.watersport_note,
+  bullets(
+    WATERSPORT_PACKAGES.map(
+      (pkg) =>
+        `${t.package_prefix} ${pkg.packageLetter}: ${pkg.activitiesAr}، ${price(pkg.priceSar, pkg.priceIdr)} ${t.activities_per_person}`
+    )
+  ),
+];
+
+const tourSection = () => [
+  `## ${t.nav_tours}`,
+  bullets([t.tours_car_note, t.tours_daily_limit_note]),
+  ...TOUR_ROUTES_DATA.map(
+    (area) =>
+      `### ${area.nameAr} (${area.nameEn})\n\n${area.taglineAr}\n\n${bullets(area.spots.map((spot) => spot.nameAr))}`
+  ),
+];
+
+const serviceLinks = (slugs: ServiceSlug[]) =>
+  slugs.map((slug) => `[${SERVICE_PAGES[slug].copy.ar.linkLabel}](${absoluteUrl(`/${slug}`)})`);
+
 function homePage(): string {
   return [
     `# ${SITE_CONFIG.name}`,
     `> ${t.hero_subheadline}`,
-    `## ${t.label_fleet}`,
-    bullets([t.cars_included_note, t.cars_duration_note, t.cars_overtime_note]),
-    ...CARS_DATA.map(
-      (car) =>
-        `### ${car.nameAr} (${car.name})\n\n${car.descriptionAr}\n\n- ${car.capacity} ${t.cars_passengers}\n- ${price(car.priceSar, car.priceIdr)} ${t.cars_per_day}`
-    ),
-    `## ${t.label_activities}`,
-    ...ACTIVITIES_DATA.map(
-      (activity) =>
-        `### ${t[activity.titleKey]}\n\n${activity.includesKeys.map((key) => t[key]).join("، ")}\n\n${bullets(
-          activity.pricing.map(
-            (tier) =>
-              `${t[tier.labelKey]}: ${price(tier.priceSar, tier.priceIdr)} ${t.activities_per_person}`
-          )
-        )}`
-    ),
-    `### ${t.watersport_title}`,
-    t.watersport_note,
-    bullets(
-      WATERSPORT_PACKAGES.map(
-        (pkg) =>
-          `${t.package_prefix} ${pkg.packageLetter}: ${pkg.activitiesAr}، ${price(pkg.priceSar, pkg.priceIdr)} ${t.activities_per_person}`
-      )
-    ),
-    `## ${t.nav_tours}`,
-    bullets([t.tours_car_note, t.tours_daily_limit_note]),
-    ...TOUR_ROUTES_DATA.map(
-      (area) =>
-        `### ${area.nameAr} (${area.nameEn})\n\n${area.taglineAr}\n\n${bullets(area.spots.map((spot) => spot.nameAr))}`
-    ),
+    ...carSection(),
+    ...activitySection(),
+    ...watersportSection(),
+    ...tourSection(),
     `## ${t.nav_contact}`,
     contact,
     bullets([
+      ...serviceLinks(SERVICE_SLUGS),
       `[${t.nav_about}](${absoluteUrl("/about")})`,
       `[${t.nav_contact}](${absoluteUrl("/contact")})`,
       `[${t.nav_terms}](${absoluteUrl("/terms")})`,
@@ -62,8 +83,34 @@ function homePage(): string {
   ].join("\n\n");
 }
 
+function servicePage(slug: ServiceSlug, section: string[]): string {
+  const { copy, related } = SERVICE_PAGES[slug];
+  return [
+    `# ${copy.ar.title}`,
+    copy.ar.intro,
+    `## ${copy.ar.detailsTitle}`,
+    bullets(copy.ar.details),
+    ...section,
+    `## ${t.faq_title}`,
+    ...copy.ar.faq.map((item) => `### ${item.question}\n\n${item.answer}`),
+    `## ${t.related_services}`,
+    bullets(serviceLinks(related)),
+    `## ${t.nav_contact}`,
+    contact,
+  ].join("\n\n");
+}
+
 const PAGES: Record<PageSlug, () => string> = {
   home: homePage,
+  "car-rental-with-driver": () => servicePage("car-rental-with-driver", carSection()),
+  "airport-transfer": () =>
+    servicePage("airport-transfer", [
+      `## ${t.label_fleet}`,
+      bullets(CARS_DATA.map((car) => `${car.nameAr}: ${car.capacity} ${t.cars_passengers}`)),
+    ]),
+  "bali-tours": () => servicePage("bali-tours", tourSection()),
+  "atv-rafting": () => servicePage("atv-rafting", activitySection()),
+  "water-sports": () => servicePage("water-sports", watersportSection()),
   about: () =>
     [
       `# ${t.about_title}`,

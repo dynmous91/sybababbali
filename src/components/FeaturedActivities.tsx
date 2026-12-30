@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 import {
   ACTIVITIES_DATA,
@@ -586,6 +587,10 @@ export function FeaturedActivities() {
             })}
           </div>
         </div>
+        <ServiceLinks
+          slugs={["atv-rafting", "water-sports"]}
+          className="justify-center mt-10"
+        />
       </div>
     </section>
   );

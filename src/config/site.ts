@@ -115,6 +115,21 @@ export function createGeneralWhatsAppUrl(locale: Locale = "ar"): string {
   return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/** For services without a single price. */
+export function createServiceWhatsAppUrl(
+  serviceName: string,
+  locale: Locale = "ar"
+): string {
+  const message =
+    locale === "ar"
+      ? `السلام عليكم، أود الاستفسار عن ${serviceName}. هل يمكن تزويدي بالتفاصيل؟`
+      : locale === "id"
+        ? `Halo, saya ingin bertanya tentang ${serviceName}. Boleh minta info detailnya?`
+        : `Hello, I would like to enquire about ${serviceName}. Could you share the details?`;
+
+  return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export function createTourWhatsAppUrl(
   areaName: string,
   locale: Locale = "ar"
