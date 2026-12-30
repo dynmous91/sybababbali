@@ -9,6 +9,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_tours: "مسارات الجولات",
     nav_about: "من نحن",
     nav_contact: "اتصل بنا",
+    nav_terms: "الشروط والأحكام",
+    contact_call_label: "للاتصال الهاتفي:",
     nav_cta_wa: "واتساب",
 
     // Hero Section (Option 1)
@@ -215,6 +217,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_tours: "Tour Routes",
     nav_about: "About Us",
     nav_contact: "Contact",
+    nav_terms: "Terms",
+    contact_call_label: "Call us:",
     nav_cta_wa: "WhatsApp",
 
     // Hero Section (Option 1)
@@ -421,6 +425,8 @@ export const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     nav_tours: "Rute Tour",
     nav_about: "Tentang Kami",
     nav_contact: "Kontak",
+    nav_terms: "Syarat & Ketentuan",
+    contact_call_label: "Telepon:",
     nav_cta_wa: "WhatsApp",
 
     // Hero Section

@@ -4,20 +4,26 @@ export const DEFAULT_IDR_TO_USD_RATE = 1 / 18000;
 
 export const SITE_CONFIG = {
   name: "SYABAB Bali Tour & Travel",
+  url: "https://syababbalitour.com",
   whatsappNumber: "6281807771888",
   phoneDisplay: "+62 818-0777-1888",
+  // Position of the pin that googleMapsUrl opens
+  geo: { latitude: -8.6945312, longitude: 115.1891194 },
+  // Public profiles of the business (Instagram, TikTok, Google Business...), used as
+  // sameAs in the structured data. Only list accounts the business controls.
+  profiles: ["https://wa.me/6281807771888"],
   googleMapsUrl: "https://maps.app.goo.gl/BJD9LWdbRcNmQhT69?g_st=ic",
   officeAddress:
     "Perumahan Pondok Citra Residence, Jl. Gn. Sari / Jl. Pulau Galang, Pemogan - Denpasar Selatan, Bali",
   defaultLocale: "ar" as const,
   locales: ["ar", "en", "id"] as const,
   navLinks: [
-    { id: "hero", href: "#hero", labelKey: "nav_home" },
-    { id: "cars", href: "#cars", labelKey: "nav_cars" },
-    { id: "activities", href: "#activities", labelKey: "nav_activities" },
-    { id: "tours", href: "#tours", labelKey: "nav_tours" },
-    { id: "about", href: "#about", labelKey: "nav_about" },
-    { id: "contact", href: "#contact", labelKey: "nav_contact" },
+    { id: "hero", href: "/#hero", labelKey: "nav_home" },
+    { id: "cars", href: "/#cars", labelKey: "nav_cars" },
+    { id: "activities", href: "/#activities", labelKey: "nav_activities" },
+    { id: "tours", href: "/#tours", labelKey: "nav_tours" },
+    { id: "about", href: "/#about", labelKey: "nav_about" },
+    { id: "contact", href: "/#contact", labelKey: "nav_contact" },
   ],
 };
 

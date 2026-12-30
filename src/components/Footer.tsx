@@ -6,6 +6,12 @@ import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { SITE_CONFIG, createGeneralWhatsAppUrl } from "@/config/site";
 
+// Sections that also have a page of their own
+const PAGE_LINKS: Record<string, string> = {
+  about: "/about",
+  contact: "/contact",
+};
+
 export function Footer() {
   const { locale, t } = useLocale();
   const waUrl = createGeneralWhatsAppUrl(locale);
@@ -45,13 +51,21 @@ export function Footer() {
               {SITE_CONFIG.navLinks.map((link) => (
                 <li key={link.id}>
                   <Link
-                    href={link.href}
+                    href={PAGE_LINKS[link.id] ?? link.href}
                     className="hover:text-[#C9963D] transition-colors"
                   >
                     {t(link.labelKey)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/terms"
+                  className="hover:text-[#C9963D] transition-colors"
+                >
+                  {t("nav_terms")}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -85,6 +99,16 @@ export function Footer() {
                 {SITE_CONFIG.phoneDisplay}
               </span>
             </a>
+            <p className="mt-4 text-xs text-slate-300">
+              {t("contact_call_label")}{" "}
+              <a
+                href={`tel:+${SITE_CONFIG.whatsappNumber}`}
+                dir="ltr"
+                className="inline-block tabular-nums hover:text-[#C9963D] transition-colors"
+              >
+                {SITE_CONFIG.phoneDisplay}
+              </a>
+            </p>
             <a
               href={SITE_CONFIG.googleMapsUrl}
               target="_blank"

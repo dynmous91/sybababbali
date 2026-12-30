@@ -1,0 +1,29 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/** Preference (0 to 1) given to a media type that is named in the Accept header. */
+function quality(accept: string, type: string): number {
+  for (const part of accept.split(",")) {
+    const [name, ...params] = part.split(";").map((value) => value.trim().toLowerCase());
+    if (name !== type) continue;
+    const q = params.find((param) => param.startsWith("q="));
+    return q ? Number(q.slice(2)) || 0 : 1;
+  }
+  return 0;
+}
+
+/** Serves Markdown to agents that ask for it. Browsers never name text/markdown. */
+export function proxy(request: NextRequest) {
+  const accept = request.headers.get("accept") ?? "";
+  const markdown = quality(accept, "text/markdown");
+
+  if (markdown === 0 || markdown < quality(accept, "text/html")) {
+    return NextResponse.next();
+  }
+
+  const page = request.nextUrl.pathname.slice(1) || "home";
+  return NextResponse.rewrite(new URL(`/api/markdown/${page}`, request.url));
+}
+
+export const config = {
+  matcher: ["/", "/about", "/contact", "/terms"],
+};

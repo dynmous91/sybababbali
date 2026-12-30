@@ -64,7 +64,7 @@ export function Header() {
       <div className="max-w-[1280px] mx-auto px-5 md:px-8 lg:px-12 flex items-center justify-between">
         {/* Logo container: in small white pill when transparent over hero as required by v5 */}
         <Link
-          href="#hero"
+          href="/#hero"
           className="flex items-center gap-3 shrink-0 focus-visible:outline-2 focus-visible:outline-[#C9963D]"
         >
           <div
@@ -90,7 +90,7 @@ export function Header() {
           className="hidden md:flex items-center gap-7 lg:gap-8 text-sm font-medium"
         >
           {SITE_CONFIG.navLinks.map((link) => (
-            <a
+            <Link
               key={link.id}
               href={link.href}
               className={`transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#C9963D] ${scrolled
@@ -99,7 +99,7 @@ export function Header() {
                 }`}
             >
               {t(link.labelKey)}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -227,14 +227,14 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#FFFFFF] border-b border-[#E6E2DA] px-5 py-4 space-y-3 shadow-lg text-[#15262E]">
           {SITE_CONFIG.navLinks.map((link) => (
-            <a
+            <Link
               key={link.id}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
               className="block text-[#15262E] hover:text-[#C9963D] text-base font-medium py-2 border-b border-gray-100 last:border-0"
             >
               {t(link.labelKey)}
-            </a>
+            </Link>
           ))}
         </div>
       )}
