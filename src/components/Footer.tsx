@@ -162,7 +162,7 @@ export function Footer() {
 
         {/* Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <p>© 2026 {t("footer_rights")}</p>
+          <p>© 2027 {t("footer_rights")}</p>
           <p className="text-slate-400">SYABAB Bali Tour & Travel</p>
         </div>
       </div>
