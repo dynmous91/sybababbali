@@ -3,6 +3,7 @@
 import React from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function FloatingWhatsApp() {
   const { locale, dir } = useLocale();
@@ -17,6 +18,7 @@ export function FloatingWhatsApp() {
     >
       <a
         href={waUrl}
+        {...waLead("floating")}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={

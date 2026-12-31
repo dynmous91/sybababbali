@@ -18,6 +18,8 @@ import { ACTIVITIES_DATA, WATERSPORT_PACKAGES, type ActivityItem } from "@/data/
 import { CARS_DATA } from "@/data/cars";
 import { SERVICE_PAGES, type ServiceSlug } from "@/data/servicePages";
 import { TOUR_ROUTES_DATA } from "@/data/tourRoutes";
+import { waLead } from "@/lib/wa-tracking/markers";
+import type { Placement } from "@/lib/wa-tracking/types";
 
 const pick = (locale: Locale, ar: string, en: string, id: string) =>
   locale === "ar" ? ar : locale === "id" ? id : en;
@@ -43,9 +45,9 @@ function CardImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function WhatsAppButton({ href, label }: { href: string; label: string }) {
+function WhatsAppButton({ href, label, placement }: { href: string; label: string; placement: Placement }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={buttonClass}>
+    <a href={href} {...waLead(placement)} target="_blank" rel="noopener noreferrer" className={buttonClass}>
       {label}
     </a>
   );
@@ -77,6 +79,7 @@ function CarList({ showPrices }: { showPrices: boolean }) {
                 {showPrices && (
                   <div className="mt-auto pt-2">
                     <WhatsAppButton
+                      placement="vehicle_card"
                       href={createWhatsAppUrl(
                         name,
                         car.priceSar,
@@ -128,6 +131,7 @@ function ActivityList({ category }: { category: ActivityItem["category"] }) {
                 </ul>
                 <div className="mt-auto pt-2">
                   <WhatsAppButton
+                    placement="activity_card"
                     href={createWhatsAppUrl(
                       name,
                       activity.pricing[0].priceSar,
@@ -167,6 +171,7 @@ function WatersportList() {
               </p>
               <div className="mt-auto pt-2">
                 <WhatsAppButton
+                  placement="activity_card"
                   href={createWhatsAppUrl(
                     `${t("watersport_title")}, ${name} (${activities})`,
                     pkg.priceSar,
@@ -213,7 +218,7 @@ function TourList() {
                   <li key={spot.id}>{pick(locale, spot.nameAr, spot.nameEn, spot.nameId)}</li>
                 ))}
               </ul>
-              <WhatsAppButton href={createTourWhatsAppUrl(name, locale)} label={t("tours_cta_wa")} />
+              <WhatsAppButton placement="tour_card" href={createTourWhatsAppUrl(name, locale)} label={t("tours_cta_wa")} />
             </div>
           </section>
         );
@@ -280,7 +285,7 @@ export function ServicePage({ slug }: { slug: ServiceSlug }) {
             <p className="max-w-2xl text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
               {copy.intro}
             </p>
-            <WhatsAppButton href={waUrl} label={t("hero_cta_wa_subtle")} />
+            <WhatsAppButton placement="hero" href={waUrl} label={t("hero_cta_wa_subtle")} />
           </div>
         </div>
 

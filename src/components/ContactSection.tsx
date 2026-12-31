@@ -3,6 +3,7 @@
 import React from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function ContactSection() {
   const { locale, t } = useLocale();
@@ -31,6 +32,7 @@ export function ContactSection() {
           <div>
             <a
               href={waUrl}
+              {...waLead("contact")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20ba59] text-[#15262E] font-bold text-base px-8 py-4 rounded-full transition-colors duration-150 shadow-md"

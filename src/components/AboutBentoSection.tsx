@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function AboutBentoSection() {
   const { locale, t } = useLocale();
@@ -85,6 +86,7 @@ export function AboutBentoSection() {
 
             <a
               href={waUrl}
+              {...waLead("cta")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center bg-[#C9963D] hover:bg-[#b5832e] text-[#15262E] font-bold text-sm py-3 px-6 rounded-full transition-colors"

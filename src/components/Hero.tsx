@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function Hero() {
   const { locale, t } = useLocale();
@@ -69,6 +70,7 @@ export function Hero() {
           {/* Secondary subtle WhatsApp text link */}
           <a
             href={generalWaUrl}
+            {...waLead("hero")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm text-white/80 hover:text-white underline underline-offset-4 transition-colors"

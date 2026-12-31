@@ -6,6 +6,7 @@ import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { TOUR_ROUTES_DATA, TourRouteArea } from "@/data/tourRoutes";
 import { createTourWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function TourRoutesSection() {
   const { locale, dir, t } = useLocale();
@@ -136,6 +137,7 @@ export function TourRoutesSection() {
 
               <a
                 href={waUrl}
+                {...waLead("tour_card")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#20ba59] text-[#15262E] font-bold text-sm sm:text-[15px] px-6 py-3.5 rounded-full transition-colors duration-150 shadow-md"

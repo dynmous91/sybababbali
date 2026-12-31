@@ -6,6 +6,7 @@ import { ServiceLinks } from "@/components/ServiceLinks";
 import { useLocale } from "@/context/LocaleContext";
 import { CARS_DATA, CarItem } from "@/data/cars";
 import { createWhatsAppUrl, Locale } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 interface MediaItem {
   type: "image" | "video";
@@ -219,6 +220,7 @@ function CarCard({
         <div>
           <a
             href={waUrl}
+            {...waLead("vehicle_card")}
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex items-center justify-center gap-2 bg-[#15262E] hover:bg-[#0B1419] text-white font-semibold text-xs sm:text-sm uppercase tracking-widest py-3.5 px-7 rounded-full transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md active:scale-[0.98] ${
@@ -647,6 +649,7 @@ export function FeaturedCars() {
                     idrToUsdRate,
                     idrToSarRate
                   )}
+                  {...waLead("vehicle_detail")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 inline-flex items-center justify-center bg-[#25D366] hover:bg-[#20ba59] text-[#15262E] font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition-colors shadow-sm"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteTracking } from "@/components/SiteTracking";
 import { WebMcpTools } from "@/components/WebMcpTools";
 import { SITE_CONFIG } from "@/config/site";
 import { LocaleProvider } from "@/context/LocaleContext";
@@ -35,7 +36,10 @@ export default function RootLayout({
     <html lang="ar" dir="rtl" className="scroll-smooth">
       <body className="min-h-screen flex flex-col bg-white text-[#10252B] antialiased">
         <JsonLd data={businessJsonLd()} />
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider>
+          {children}
+          <SiteTracking />
+        </LocaleProvider>
         <WebMcpTools />
       </body>
     </html>

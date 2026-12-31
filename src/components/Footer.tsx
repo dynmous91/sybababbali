@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
 import { SERVICE_PAGES, SERVICE_SLUGS } from "@/data/servicePages";
 import { SITE_CONFIG, createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
+import { SiteTrackingChoices } from "@/components/SiteTracking";
 
 // Sections that also have a page of their own
 const PAGE_LINKS: Record<string, string> = {
@@ -103,6 +105,7 @@ export function Footer() {
             </p>
             <a
               href={waUrl}
+              {...waLead("footer")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 border border-white/20 hover:border-[#25D366] bg-white/5 hover:bg-white/10 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition-colors"
@@ -163,6 +166,7 @@ export function Footer() {
         {/* Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>© 2027 {t("footer_rights")}</p>
+          <SiteTrackingChoices />
           <p className="text-slate-400">SYABAB Bali Tour & Travel</p>
         </div>
       </div>

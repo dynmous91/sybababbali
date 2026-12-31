@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { useLocale } from "@/context/LocaleContext";
 import { createGeneralWhatsAppUrl } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 export function EditorialPromo() {
   const { locale, t } = useLocale();
@@ -62,6 +63,7 @@ export function EditorialPromo() {
 
             <a
               href={waUrl}
+              {...waLead("cta")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#C9963D] hover:bg-[#b5832e] text-[#15262E] font-bold text-sm sm:text-base px-8 py-3.5 rounded-full transition-colors duration-150 shadow-md"

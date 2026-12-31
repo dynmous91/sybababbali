@@ -11,6 +11,7 @@ import {
   WatersportPackage,
 } from "@/data/activities";
 import { createWhatsAppUrl, Locale } from "@/config/site";
+import { waLead } from "@/lib/wa-tracking/markers";
 
 interface ActivityPricingCardProps {
   act: ActivityItem;
@@ -243,6 +244,7 @@ function ActivityPricingCard({
         {/* Dynamic Book Now Button */}
         <a
           href={waUrl}
+          {...waLead("activity_card")}
           target="_blank"
           rel="noopener noreferrer"
           className={`w-full inline-flex items-center justify-center gap-2 bg-[#15262E] hover:bg-[#0B1419] text-white font-semibold uppercase tracking-wider rounded-full transition-all duration-200 shadow-xs hover:shadow-md active:scale-[0.98] ${
@@ -575,6 +577,7 @@ export function FeaturedActivities() {
 
                     <a
                       href={waUrl}
+                      {...waLead("activity_card")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="shrink-0 inline-flex items-center justify-center bg-[#15262E] hover:bg-[#0B1419] text-white font-semibold text-xs uppercase tracking-wider py-2.5 px-6 rounded-full transition-colors duration-150 shadow-xs"
