@@ -18,7 +18,7 @@ import { ACTIVITIES_DATA, WATERSPORT_PACKAGES, type ActivityItem } from "@/data/
 import { CARS_DATA } from "@/data/cars";
 import { SERVICE_PAGES, type ServiceSlug } from "@/data/servicePages";
 import { TOUR_ROUTES_DATA } from "@/data/tourRoutes";
-import { waLead } from "@/lib/wa-tracking/markers";
+import { trackCard, waLead } from "@/lib/wa-tracking/markers";
 import type { Placement } from "@/lib/wa-tracking/types";
 
 const pick = (locale: Locale, ar: string, en: string, id: string) =>
@@ -64,7 +64,7 @@ function CarList({ showPrices }: { showPrices: boolean }) {
         {CARS_DATA.map((car) => {
           const name = locale === "ar" ? car.nameAr : car.name;
           return (
-            <article key={car.id} id={car.id} className={cardClass}>
+            <article key={car.id} id={car.id} {...trackCard("vehicle_card", car.id)} className={cardClass}>
               <CardImage src={car.image} alt={name} />
               <div className="p-5 flex flex-col flex-1 gap-3">
                 <h3 className="text-lg font-bold text-[#15262E]">{name}</h3>
@@ -111,7 +111,7 @@ function ActivityList({ category }: { category: ActivityItem["category"] }) {
         {ACTIVITIES_DATA.filter((activity) => activity.category === category).map((activity) => {
           const name = t(activity.titleKey);
           return (
-            <article key={activity.id} className={cardClass}>
+            <article key={activity.id} {...trackCard("activity_card", activity.id)} className={cardClass}>
               <CardImage src={activity.image} alt={name} />
               <div className="p-5 flex flex-col flex-1 gap-3">
                 <h3 className="text-lg font-bold text-[#15262E]">{name}</h3>
@@ -163,7 +163,7 @@ function WatersportList() {
           const name = `${t("package_prefix")} ${pkg.packageLetter}`;
           const activities = pick(locale, pkg.activitiesAr, pkg.activitiesEn, pkg.activitiesId);
           return (
-            <article key={pkg.id} className={`${cardClass} p-5 gap-3`}>
+            <article key={pkg.id} {...trackCard("activity_card", pkg.id)} className={`${cardClass} p-5 gap-3`}>
               <h3 className="text-lg font-bold text-[#15262E]">{name}</h3>
               <p className="text-sm">{activities}</p>
               <p className="text-sm font-semibold text-[#15262E] tabular-nums">
@@ -199,7 +199,7 @@ function TourList() {
       {TOUR_ROUTES_DATA.map((area) => {
         const name = pick(locale, area.nameAr, area.nameEn, area.nameId);
         return (
-          <section key={area.id} id={area.id} className={`${cardClass} lg:flex-row`}>
+          <section key={area.id} id={area.id} {...trackCard("tour_card", area.id)} className={`${cardClass} lg:flex-row`}>
             <div className="relative min-h-[240px] lg:w-2/5">
               <Image
                 src={area.image}

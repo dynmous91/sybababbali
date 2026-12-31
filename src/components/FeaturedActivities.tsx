@@ -11,7 +11,7 @@ import {
   WatersportPackage,
 } from "@/data/activities";
 import { createWhatsAppUrl, Locale } from "@/config/site";
-import { waLead } from "@/lib/wa-tracking/markers";
+import { trackCard, waLead } from "@/lib/wa-tracking/markers";
 
 interface ActivityPricingCardProps {
   act: ActivityItem;
@@ -80,6 +80,7 @@ function ActivityPricingCard({
 
   return (
     <div
+      {...trackCard("activity_card", act.id)}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       className={`group bg-white border border-[#E6E2DA] hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden flex flex-col ${
@@ -515,6 +516,7 @@ export function FeaturedActivities() {
               return (
                 <div
                   key={pkg.id}
+                  {...trackCard("activity_card", pkg.id)}
                   className="bg-white rounded-[20px] border border-[#E6E2DA] shadow-[0_4px_14px_rgba(21,38,46,0.05)] hover:shadow-[0_12px_24px_rgba(21,38,46,0.1)] hover:border-[#15262E]/30 transition-all duration-200 ease-out p-5 sm:p-6 flex flex-col justify-between gap-4"
                 >
                   {/* Header: Letter Monogram + Title + Price */}
